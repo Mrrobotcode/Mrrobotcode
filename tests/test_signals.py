@@ -12,6 +12,30 @@ spec.loader.exec_module(signals)
 
 
 class CalendarTests(unittest.TestCase):
+    def test_github_api_uses_the_workflow_token(self):
+        with patch.dict(
+            "os.environ", {"GH_TOKEN": "unit-test-value"}, clear=True
+        ), patch.object(signals, "urlopen") as opener:
+            opener.return_value.__enter__.return_value.read.return_value = b"{}"
+            signals.get("https://api.github.com/users/Mrrobotcode")
+            request = opener.call_args.args[0]
+            self.assertEqual(
+                request.get_header("Authorization"), "Bearer unit-test-value"
+            )
+
+    def test_workflow_token_is_not_sent_outside_the_https_github_api(self):
+        with patch.dict(
+            "os.environ", {"GH_TOKEN": "unit-test-value"}, clear=True
+        ), patch.object(signals, "urlopen") as opener:
+            opener.return_value.__enter__.return_value.read.return_value = b"{}"
+            for url in (
+                "https://github.com/users/Mrrobotcode/contributions",
+                "https://api.github.com.example.com/users/Mrrobotcode",
+                "http://api.github.com/users/Mrrobotcode",
+            ):
+                signals.get(url)
+                self.assertIsNone(opener.call_args.args[0].get_header("Authorization"))
+
     def test_numeric_alt_updates_in_english_and_preserves_other_images(self):
         source = '<img src="./assets/hero.svg" alt="Cover">\n<img src="./assets/signals.svg" width="1200" alt="Old stats">'
         data = {

@@ -2,9 +2,11 @@ from datetime import date, datetime, timedelta, timezone
 from html import escape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 
 OWNER = "Mrrobotcode"
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,12 +61,17 @@ def parse_calendar(markup):
 
 
 def get(url, as_json=True):
+    headers = {
+        "User-Agent": "Mrrobotcode-profile-signals",
+        "Accept-Language": "en-US",
+    }
+    address = urlsplit(url)
+    token = os.environ.get("GH_TOKEN")
+    if token and address.scheme == "https" and address.netloc == "api.github.com":
+        headers["Authorization"] = "Bearer " + token
     request = Request(
         url,
-        headers={
-            "User-Agent": "Mrrobotcode-profile-signals",
-            "Accept-Language": "en-US",
-        },
+        headers=headers,
     )
     with urlopen(request, timeout=30) as response:
         content = response.read().decode("utf-8")

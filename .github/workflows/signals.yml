@@ -28,6 +28,8 @@ jobs:
       - name: Check calendar parsing
         run: python3 -m unittest discover -s tests -v
       - name: Refresh public profile data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/update_signals.py
       - name: Save updated graphics
         run: |

@@ -102,8 +102,10 @@ class CalendarTests(unittest.TestCase):
             self.assertIn(
                 "2 contributions", (root / "README.md").read_text(encoding="utf-8")
             )
-            self.assertTrue((root / "assets/signals.svg").is_file())
-            self.assertTrue((root / "assets/languages.svg").is_file())
+            for asset in ("signals", "signals-mobile", "languages", "languages-mobile"):
+                with self.subTest(asset=asset):
+                    markup = (root / "assets" / f"{asset}.svg").read_text(encoding="utf-8")
+                    self.assertIn("data:image/webp;base64,", markup)
             self.assertIn("75.0%", (root / "README.md").read_text(encoding="utf-8"))
             self.assertFalse((root / "README.en.md").exists())
 

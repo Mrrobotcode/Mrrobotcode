@@ -1,3 +1,4 @@
+from base64 import b64encode
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from html.parser import HTMLParser
@@ -11,6 +12,7 @@ from urllib.parse import urlsplit
 
 OWNER = "Mrrobotcode"
 ROOT = Path(__file__).resolve().parents[1]
+WALLPAPER = ROOT / "assets" / "wallpaper"
 COLORS = ("#22272f", "#54222c", "#8d2c3c", "#c43b50", "#f26677")
 
 
@@ -146,6 +148,38 @@ def percentage(fraction):
     return "<0.1%" if 0 < fraction < 0.001 else f"{fraction * 100:.1f}%"
 
 
+def render_wallpaper(panel, width, height, mobile):
+    suffix = "-mobile" if mobile else ""
+    path = WALLPAPER / f"{panel}{suffix}.webp"
+    data = b64encode(path.read_bytes()).decode("ascii")
+    background = f'<rect width="{width}" height="{height}" fill="#090b10"/>'
+    shade = ".62" if panel == "signals" else ".54"
+    if panel == "languages" and not mobile:
+        image = (
+            f'<image x="400" width="800" height="{height}" '
+            f'href="data:image/webp;base64,{data}" preserveAspectRatio="xMidYMid slice"/>'
+        )
+        background += """
+  <defs>
+    <linearGradient id="portrait-shade">
+      <stop offset="27%" stop-color="#090b10"/>
+      <stop offset="68%" stop-color="#090b10" stop-opacity=".66"/>
+      <stop offset="100%" stop-color="#090b10" stop-opacity=".20"/>
+    </linearGradient>
+  </defs>"""
+        shade = ""
+        fill = "url(#portrait-shade)"
+    else:
+        image = (
+            f'<image width="{width}" height="{height}" '
+            f'href="data:image/webp;base64,{data}" preserveAspectRatio="xMidYMid slice"/>'
+        )
+        fill = "#090b10"
+    opacity = f' opacity="{shade}"' if shade else ""
+    scrim = f'<rect width="{width}" height="{height}" fill="{fill}"{opacity}/>'
+    return "\n  ".join((background, image, scrim))
+
+
 def radar_plot(rows, width, mobile):
     cx, cy = (300, 310) if mobile else (600, 365)
     radius = 126 if mobile else 185
@@ -161,14 +195,18 @@ def radar_plot(rows, width, mobile):
     for scale in (0.25, 0.5, 0.75, 1.0):
         ring = points(point(angle, scale) for angle in angles)
         if len(rows) >= 3:
-            body.append(f'<polygon points="{ring}" fill="none" stroke="#34303e"/>')
+            body.append(
+                f'<polygon points="{ring}" fill="none" stroke="#6b607d" stroke-opacity=".74"/>'
+            )
         else:
             body.append(
-                f'<circle cx="{cx}" cy="{cy}" r="{radius * scale}" fill="none" stroke="#34303e"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="{radius * scale}" fill="none" stroke="#6b607d" stroke-opacity=".74"/>'
             )
     for angle in angles:
         x, y = point(angle, 1)
-        body.append(f'<path d="M{cx} {cy}L{x:.2f} {y:.2f}" stroke="#34303e"/>')
+        body.append(
+            f'<path d="M{cx} {cy}L{x:.2f} {y:.2f}" stroke="#6b607d" stroke-opacity=".74"/>'
+        )
 
     samples = [point(angle, value) for angle, (_, value) in zip(angles, rows)]
     if len(samples) >= 3:
@@ -246,7 +284,7 @@ def render_languages(data, mobile=False):
   <title id="title">Public code / language mix</title>
   <desc id="desc">Radar chart of code bytes reported by GitHub across public non-fork repositories: {escape(summary)}</desc>
   <style>text {{ font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; }}</style>
-  <rect width="{width}" height="{height}" fill="#090b0e"/>
+  {render_wallpaper("languages", width, height, mobile)}
   {body}
 </svg>
 """
@@ -306,7 +344,7 @@ def render(data, mobile=False):
     text {{ font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; }}
     @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
   </style>
-  <rect width="{width}" height="{height}" fill="#090b0e"/>
+  {render_wallpaper("signals", width, height, mobile)}
   {body}
 </svg>
 """

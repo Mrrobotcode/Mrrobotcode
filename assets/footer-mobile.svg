@@ -21,7 +21,9 @@
       }
     }
   </style>
-  <rect width="600" height="70" fill="#090b0e" />
+  <rect width="600" height="70" fill="#090b10"/>
+  <image width="600" height="70" href="data:image/webp;base64,UklGRrQDAABXRUJQVlA4IKgDAADQHQCdASpYAkYAPp1OoEylpCMlpBYJELATiWluvUa57XsuCEyjB7cxsLr1lskEdRmoGTiL+wALubd9/i1DsUmK8meT2ew/gBJSw9elJNiLnKsR/7dpD0eyE0nQSXCICPklumUExOIeCic+7VPcUaMHJDs2ngc/0ZyoU+O1l/8tKyuGtKL320+teGnUGseZzO0Lh8Q32aS81uyP9uaDU6XpKDIs4cp51rZpO+w15Yo8yXMXYeWepRQ1cF3xBjA6naMC8M+M903vEINmw/4Pe1Y5b6ZSn5o0NoFVcshzC7xMD0C9+J0fORrjMVAraFNC9PZR2r8z4ceoAP7yIcSQDJ7YljivFPqqL+5PlhMeO2Mf2q2TrtR6tOXtiTCAWwwsS3wh+YArwItMzksNVcqkUd0s/Kdt/jqm82zxwFNyvraMCxGdBsYsAGGZFaGJT/SOZ2xNumUhdCheNETjKXSvs/S37nh4gKiImfIEOk9npJj67+YmQuGGTjrYLQUlZFiGeTnEU6xrqvIVZYgjHLjmLZtFP8Q9WXky5yvrjDuZX3VdpWSgMj2eslqcYN627xWdomJwyPQXXOut4qk4FlhuJ+QQDT8QJ5StXXb/+m+zFCiqI86RkkGKz4qD+Zi3if7EL8AxrzgJ+HqZkIA/Dx3HJaVIvORarV3pVLbhPa9XYiHtdbhVUoeqccCEUBWL7O1EYCtOl13krlxLN61EJQaipU07tH01k/mdR5LunIAREQX1wAiAnuHEySid2a3OCiHlF0efI0gjMJ53kwnb5ww20EdS+HvQo40Fgmk8DIUKvQH9eVW4d/EH2Z+3y6WMge3ykqKuuEEgdZpuOpk2X+xR6Goy06OEKJ5qImYCW0Kojl6E52eM58vokfqhgbrHHQoNcWgFqDfB0LYoBMC1Sbq/T3hzKFxh0dstD9zmBVD9tTnYk7MHt36wc41xJTJzPjMFGCpD2uPgqpSO8DCoxYV8/xLsS/QdU/XbaE0NJs+lHLJCvqBbuzWvTLeVYIV5jaGpsHFqHmqJDBSqvZs9Ng3buQdzsN3djTi/KNBvLOZw5JAAGHtBuMY4AknkaY93eL6ADVK1BkwKQBZ8GL05XtSWZbWOC/z3wdq/al5BHQ/0W/upbVjUq+hGHcTrkYkaU68ZTdQ1fL8gmKICNDR4Q3NVLeHMYijiTdhG0QaywYfY+VeYlYwnh+NDsyDEt0RMpKVVLxU30fbI2WsQMbWld027CY4dTC1q65s9cAA="/>
+  <rect width="600" height="70" fill="#090b10" opacity=".34"/>
   <path d="M0 1H600" stroke="#34373e" />
   <text x="20" y="43" font-size="25" fill="#ef4358">[ end of line ]</text>
 </svg>

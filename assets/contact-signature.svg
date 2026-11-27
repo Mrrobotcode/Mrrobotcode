@@ -22,7 +22,11 @@
     }
   </style>
 
-  <rect x="15" y="5" width="112" height="34" rx="4" fill="#0f1217" />
+  <defs>
+    <clipPath id="signal-plate"><rect x="15" y="5" width="112" height="34" rx="4"/></clipPath>
+  </defs>
+  <image x="15" y="5" width="112" height="34" clip-path="url(#signal-plate)" href="data:image/webp;base64,UklGRlYBAABXRUJQVlA4IEoBAABQCwCdASpwACIAPpk+mEgloyKhMNi8ALATCWcAyGJV8Ex/6JB1sa/5jHjH9nXPBeGcMPh2FLFfqdu5Jrl8nlKz6VXSGLqrApArvOpChcpLZ693rxOJ8Sx4TKyzaC7tS9Lk+gAA/vbg3eMSv6MaBJm7NTSmrAyit8XdkM0lBXMmk6fTkJ2J7COyrQvY9m6RI5+raUKCgGSYqX+U69KL26r850ryWJSITmJgKDavnH+VAonAsotys1wRD579VCApx9z2dtfhbOfwfWWUVbWZaZD04By5ydkPJ4+AWi812NESGzD0Ha+NAA1nKX9iW/OuwOjKG5L5K6n224Bk/BHRE9FFlASNoPOLHqMT7I32ViU8U0Ds0vZE30fcuqbt5xhk4szxXQYtRhwO3c/UvsDKwDhpt8U3+yGn6GiWGlcDyog9Gkf3PwP33GAAAAA="/>
+  <rect x="15" y="5" width="112" height="34" rx="4" fill="#090b10" opacity=".45"/>
   <path d="M8 10V34" stroke="#34373e" />
   <text x="23" y="20" font-size="12" fill="#ece8df">DR / UTC−04</text>
   <path

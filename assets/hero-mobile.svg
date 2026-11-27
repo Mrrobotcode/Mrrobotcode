@@ -12,6 +12,7 @@
     inspired by Evangelion and Serial Experiments Lain, with crimson, warm white
     and black typography.
   </desc>
+
   <style>
     text {
       font-family:
@@ -104,7 +105,7 @@
   <text x="32" y="599" font-size="26" fill="#ece8df">
     JOSÉ MERCEDES / BACKEND
   </text>
-  <text x="32" y="632" font-size="23" fill="#a5a6ae">República Dominicana</text>
+  <text x="32" y="632" font-size="23" fill="#a5a6ae">Dominican Republic</text>
   <rect
     class="motion scan"
     y="0"

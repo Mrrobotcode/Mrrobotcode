@@ -162,7 +162,7 @@ def render(data, mobile=False):
 """
 
 
-def update_alt(markdown, data, language):
+def update_alt(markdown, data):
     pattern = re.compile(
         r'(<img\b(?=[^>]*\bsrc="\./assets/signals\.svg")[^>]*\balt=")[^"]*(")',
         re.DOTALL,
@@ -171,18 +171,11 @@ def update_alt(markdown, data, language):
         raise ValueError("Expected one statistics image and a complete calendar.")
     total = sum(day["count"] for day in data["days"])
     first, last = data["days"][0]["date"], data["days"][-1]["date"]
-    if language == "es":
-        summary = (
-            f'{data["repos"]} repositorios públicos, {data["stars"]} estrellas, '
-            f'{data["followers"]} seguidores. {total} contribuciones entre {first} y {last}. '
-            f'Actualizado {data["updated"]}, UTC-04.'
-        )
-    else:
-        summary = (
-            f'{data["repos"]} public repositories, {data["stars"]} stars, '
-            f'{data["followers"]} followers. {total} contributions from {first} to {last}. '
-            f'Updated {data["updated"]}, UTC-04.'
-        )
+    summary = (
+        f'{data["repos"]} public repositories, {data["stars"]} stars, '
+        f'{data["followers"]} followers. {total} contributions from {first} to {last}. '
+        f'Updated {data["updated"]}, UTC-04.'
+    )
     return pattern.sub(
         lambda match: match[1] + escape(summary, quote=True) + match[2], markdown
     )
@@ -197,9 +190,8 @@ def main():
         assets / "signals-mobile.svg": render(data, mobile=True),
         assets / "signals.json": json.dumps(data, ensure_ascii=False, indent=2) + "\n",
     }
-    for filename, language in (("README.md", "es"), ("README.en.md", "en")):
-        path = ROOT / filename
-        output[path] = update_alt(path.read_text(encoding="utf-8"), data, language)
+    readme = ROOT / "README.md"
+    output[readme] = update_alt(readme.read_text(encoding="utf-8"), data)
     for path, content in output.items():
         path.with_name(path.name + ".tmp").write_text(content, encoding="utf-8")
     for path in output:

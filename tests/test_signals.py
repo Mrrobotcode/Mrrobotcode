@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location(
     "signals", Path(__file__).parents[1] / "scripts" / "update_signals.py"
@@ -10,7 +12,7 @@ spec.loader.exec_module(signals)
 
 
 class CalendarTests(unittest.TestCase):
-    def test_numeric_alt_updates_each_language_and_preserves_other_images(self):
+    def test_numeric_alt_updates_in_english_and_preserves_other_images(self):
         source = '<img src="./assets/hero.svg" alt="Cover">\n<img src="./assets/signals.svg" width="1200" alt="Old stats">'
         data = {
             "repos": 8,
@@ -19,16 +21,37 @@ class CalendarTests(unittest.TestCase):
             "updated": "2026-11-26",
             "days": [{"date": "2026-11-26", "count": 2, "level": 1}],
         }
-        english = signals.update_alt(source, data, "en")
-        spanish = signals.update_alt(source, data, "es")
+        english = signals.update_alt(source, data)
         self.assertIn("8 public repositories, 6 stars, 20 followers", english)
         self.assertIn("2 contributions", english)
-        self.assertIn("8 repositorios públicos, 6 estrellas, 20 seguidores", spanish)
         self.assertIn('<img src="./assets/hero.svg" alt="Cover">', english)
 
     def test_missing_stats_image_stops_the_update(self):
         with self.assertRaises(ValueError):
-            signals.update_alt("# Profile", {"days": []}, "en")
+            signals.update_alt("# Profile", {"days": []})
+
+    def test_refresh_does_not_require_a_second_language_file(self):
+        data = {
+            "repos": 8,
+            "stars": 6,
+            "followers": 20,
+            "updated": "2026-11-26",
+            "days": [{"date": "2026-11-26", "count": 2, "level": 1}],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text(
+                '<img src="./assets/signals.svg" alt="Stats">', encoding="utf-8"
+            )
+            with patch.object(signals, "ROOT", root), patch.object(
+                signals, "collect", return_value=data
+            ):
+                signals.main()
+            self.assertIn(
+                "2 contributions", (root / "README.md").read_text(encoding="utf-8")
+            )
+            self.assertTrue((root / "assets/signals.svg").is_file())
+            self.assertFalse((root / "README.en.md").exists())
 
     def test_dates_and_tooltips_are_matched_independently_of_dom_order(self):
         markup = """<td data-date="2026-11-26" data-level="3" id="day-b"></td>

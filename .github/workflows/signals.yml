@@ -31,7 +31,7 @@ jobs:
         run: python3 scripts/update_signals.py
       - name: Save updated graphics
         run: |
-          git add assets/signals.svg assets/signals-mobile.svg assets/signals.json README.md README.en.md
+          git add assets/signals.svg assets/signals-mobile.svg assets/signals.json README.md
           if git diff --cached --quiet; then
             exit 0
           fi

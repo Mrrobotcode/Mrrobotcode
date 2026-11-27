@@ -12,6 +12,7 @@
     inspired by Evangelion and Serial Experiments Lain, with crimson, warm white
     and black typography.
   </desc>
+
   <style>
     text {
       font-family:
@@ -101,7 +102,7 @@
   </g>
   <text x="45" y="405" font-size="26" fill="#ece8df">BACKEND DEVELOPER</text>
   <rect y="468" width="1200" height="32" fill="#090b0e" />
-  <text x="44" y="484" font-size="18" fill="#a5a6ae">República Dominicana</text>
+  <text x="44" y="484" font-size="18" fill="#a5a6ae">Dominican Republic</text>
   <text x="1157" y="484" font-size="18" fill="#ef4358" text-anchor="end">
     mrrobotcode.dev
   </text>

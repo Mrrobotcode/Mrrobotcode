@@ -1,61 +1,63 @@
-<a href="https://mrrobotcode.dev">
+<a href="https://mrrobotcode.dev/en/">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg">
-    <img src="./assets/hero.svg" width="1200" alt="MRROBOTCODE — José Mercedes, desarrollador backend. Cabecera inspirada en Evangelion y Serial Experiments Lain.">
+    <img src="./assets/hero.svg" width="1200" alt="MRROBOTCODE — José Mercedes, backend developer. Inspired by Evangelion and Serial Experiments Lain.">
   </picture>
 </a>
 
-<p align="center">
-  <samp><strong>ES</strong> / <a href="./README.en.md">EN</a> &nbsp;·&nbsp; <a href="https://mrrobotcode.dev">web</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/mrrobotcode/">linkedin</a> &nbsp;·&nbsp; <a href="mailto:jenuelmercedes27@gmail.com">email</a></samp>
-</p>
-
 ## <samp>~/identity</samp>
-
-Soy **José Mercedes**, también conocido como **Mrrobotcode**. Desarrollo desde **República Dominicana**, con foco en backend, C#/.NET, Node.js y SQL.
-
-Me gusta entender qué ocurre detrás de una interfaz: cómo se organiza la lógica, cómo viajan los datos y cómo encajan las piezas. Comparto lo que construyo y sigo aprendiendo con cada proyecto.
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/profile-mobile.svg">
-  <img src="./assets/profile.svg" width="1200" alt="profile.yml: José Mercedes, alias Mrrobotcode. Backend developer en República Dominicana. C#, .NET, Node.js y SQL. mrrobotcode.dev.">
+  <img src="./assets/profile.svg" width="1200" alt="I'm José Mercedes, also known as Mrrobotcode. A backend developer from the Dominican Republic, working with C#/.NET, Node.js and SQL. I like understanding how logic, data and interfaces fit together, and learning with every project.">
 </picture>
 
 ## <samp>~/stack</samp>
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
-  <img src="./assets/stack.svg" width="1200" alt="Backend: C#, .NET, Node.js y Express. Datos y entorno: PostgreSQL, MySQL, Supabase y Docker. Interfaces: JavaScript, TypeScript, Tailwind CSS y Astro. Herramientas y web: Git, Figma, Netlify, HTML y CSS.">
+  <img src="./assets/stack.svg" width="1200" alt="Backend: C#, .NET, Node.js, Express. Data and runtime: SQL Server, PostgreSQL, MySQL, Access, phpMyAdmin, Supabase, Docker, Apache. Interface: JavaScript, TypeScript, HTML, CSS, Tailwind CSS, Bootstrap, Astro. Tools: Git, Terminal, Figma, Netlify, npm, pnpm.">
+</picture>
+
+## <samp>~/skill-signals</samp>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/radars-mobile.svg">
+  <img src="./assets/radars.svg" width="1200" alt="Self-assessed skill ranges: Backend and tools 90–95 out of 100 for .NET, Node.js/Express, SQL Server, MySQL/PostgreSQL, Docker/Apache, and Git/Terminal. Languages 80–85 out of 100 for C#, JavaScript, TypeScript, SQL, HTML, and CSS. Each range applies to all axes in its chart.">
 </picture>
 
 ## <samp>~/work</samp>
 
-**[mrrobotcode.dev](https://mrrobotcode.dev)**\
-Mi portafolio: proyectos, experiencia y certificaciones; dos idiomas, dos temas e interacciones 3D.\
-<samp>Astro · TypeScript · Tailwind CSS · Three.js · GSAP</samp> — [código](https://github.com/Mrrobotcode/Mrrobotcode-Portfolio)
+**[mrrobotcode.dev](https://mrrobotcode.dev/en/)**\
+<samp>My portfolio: projects, experience and certifications, with 3D interactions and light/dark themes.</samp>\
+<samp>Astro · TypeScript · Tailwind CSS · Three.js · GSAP</samp> — [source](https://github.com/Mrrobotcode/Mrrobotcode-Portfolio)
 
-**[Sistema de gestión en C#](https://github.com/Mrrobotcode/Pruebas-Tecnicas-Desarrollo-en-Capas-Report-Viewer/tree/main/SistemaEmpresa)**\
-Usuarios, productos, ventas y reportes. Presentación, negocio, datos y entidades en capas separadas.\
+**[C# management system](https://github.com/Mrrobotcode/Pruebas-Tecnicas-Desarrollo-en-Capas-Report-Viewer/tree/main/SistemaEmpresa)**\
+<samp>Users, products, sales and reports. Presentation, business logic, data access and entities in separate layers.</samp>\
 <samp>C# · .NET Framework · Windows Forms · SQL Server</samp>
 
 **[Remove Background](https://removebg-mrrobotcode.netlify.app/)**\
-Una aplicación web para eliminar el fondo de imágenes con la API de remove.bg.\
-<samp>JavaScript · HTML · CSS · Netlify Functions</samp> — [código](https://github.com/Mrrobotcode/Remove-Backgroung-App)
+<samp>A web application for removing image backgrounds with the remove.bg API.</samp>\
+<samp>JavaScript · HTML · CSS · Netlify Functions</samp> — [source](https://github.com/Mrrobotcode/Remove-Backgroung-App)
 
 ## <samp>~/activity</samp>
 
 <a href="https://github.com/Mrrobotcode?tab=overview">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/signals-mobile.svg">
-    <img src="./assets/signals.svg" width="1200" alt="8 repositorios públicos, 6 estrellas, 20 seguidores. 85 contribuciones entre 2025-11-23 y 2026-11-27. Actualizado 2026-11-26, UTC-04.">
+    <img src="./assets/signals.svg" width="1200" alt="8 public repositories, 6 stars, 20 followers. 85 contributions from 2025-11-23 to 2026-11-27. Updated 2026-11-26, UTC-04.">
   </picture>
 </a>
 
 ## <samp>~/connect</samp>
 
-¿Hablamos de código, una idea o un proyecto?
-
-**[jenuelmercedes27@gmail.com](mailto:jenuelmercedes27@gmail.com)**\
-[Portafolio](https://mrrobotcode.dev) · [LinkedIn](https://www.linkedin.com/in/mrrobotcode/)
+<p align="center">
+  <a href="https://mrrobotcode.dev/en/"><img src="./assets/contact-portfolio.svg" width="64" height="64" alt="Visit my portfolio" title="Portfolio"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/mrrobotcode/"><img src="./assets/contact-linkedin.svg" width="64" height="64" alt="Connect on LinkedIn" title="LinkedIn"></a>
+  &nbsp;&nbsp;
+  <a href="mailto:jenuelmercedes27@gmail.com"><img src="./assets/contact-email.svg" width="64" height="64" alt="Email: jenuelmercedes27@gmail.com" title="Email"></a>
+</p>
 
 <br>
 

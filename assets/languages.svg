@@ -1,83 +1,44 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="1200"
-  height="674"
-  viewBox="0 0 1200 674"
-  role="img"
-  aria-labelledby="title desc"
->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="674" viewBox="0 0 1200 674" role="img" aria-labelledby="title desc">
   <title id="title">Public code / language mix</title>
-  <desc id="desc">
-    Proportion of code bytes reported by GitHub across public non-fork
-    repositories: C# 65.5%, JavaScript 13.0%, TypeScript 8.5%, Astro 5.8%, CSS
-    4.2%, Python 2.2%, HTML 0.7%
-  </desc>
-  <style>
-    text {
-      font-family:
-        ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-      }
-    }
-  </style>
-  <rect width="1200" height="674" fill="#090b0e" />
-  <text x="30" y="47" font-size="27" fill="#e9e7e1">Language mix</text>
-  <text x="30" y="83" font-size="21" fill="#a5a6ae">
-    Public, non-fork repositories / code bytes
-  </text>
-  <rect x="31" y="116" width="10" height="17" fill="#98b59f" />
-  <text x="54" y="133" font-size="26" fill="#e9e7e1">C#</text>
-  <text x="1169" y="133" font-size="26" fill="#98b59f" text-anchor="end">
-    65.5%
-  </text>
-  <rect x="31" y="151" width="1138" height="10" rx="2" fill="#22272f" />
-  <rect x="31" y="151" width="745.205" height="10" rx="2" fill="#98b59f" />
-  <rect x="31" y="188" width="10" height="17" fill="#d5c287" />
-  <text x="54" y="205" font-size="26" fill="#e9e7e1">JavaScript</text>
-  <text x="1169" y="205" font-size="26" fill="#d5c287" text-anchor="end">
-    13.0%
-  </text>
-  <rect x="31" y="223" width="1138" height="10" rx="2" fill="#22272f" />
-  <rect x="31" y="223" width="147.938" height="10" rx="2" fill="#d5c287" />
-  <rect x="31" y="260" width="10" height="17" fill="#8aa9c5" />
-  <text x="54" y="277" font-size="26" fill="#e9e7e1">TypeScript</text>
-  <text x="1169" y="277" font-size="26" fill="#8aa9c5" text-anchor="end">
-    8.5%
-  </text>
-  <rect x="31" y="295" width="1138" height="10" rx="2" fill="#22272f" />
-  <rect x="31" y="295" width="96.540" height="10" rx="2" fill="#8aa9c5" />
-  <rect x="31" y="332" width="10" height="17" fill="#b4a0d4" />
-  <text x="54" y="349" font-size="26" fill="#e9e7e1">Astro</text>
-  <text x="1169" y="349" font-size="26" fill="#b4a0d4" text-anchor="end">
-    5.8%
-  </text>
-  <rect x="31" y="367" width="1138" height="10" rx="2" fill="#22272f" />
-  <rect x="31" y="367" width="66.490" height="10" rx="2" fill="#b4a0d4" />
-  <rect x="31" y="404" width="10" height="17" fill="#91a9cf" />
-  <text x="54" y="421" font-size="26" fill="#e9e7e1">CSS</text>
-  <text x="1169" y="421" font-size="26" fill="#91a9cf" text-anchor="end">
-    4.2%
-  </text>
-  <rect x="31" y="439" width="1138" height="10" rx="2" fill="#22272f" />
-  <rect x="31" y="439" width="48.168" height="10" rx="2" fill="#91a9cf" />
-  <rect x="31" y="476" width="10" height="17" fill="#b3a180" />
-  <text x="54" y="493" font-size="26" fill="#e9e7e1">Python</text>
-  <text x="1169" y="493" font-size="26" fill="#b3a180" text-anchor="end">
-    2.2%
-  </text>
-  <rect x="31" y="511" width="1138" height="10" rx="2" fill="#22272f" />
-  <rect x="31" y="511" width="25.554" height="10" rx="2" fill="#b3a180" />
-  <rect x="31" y="548" width="10" height="17" fill="#ce9a83" />
-  <text x="54" y="565" font-size="26" fill="#e9e7e1">HTML</text>
-  <text x="1169" y="565" font-size="26" fill="#ce9a83" text-anchor="end">
-    0.7%
-  </text>
-  <rect x="31" y="583" width="1138" height="10" rx="2" fill="#22272f" />
-  <rect x="31" y="583" width="8.105" height="10" rx="2" fill="#ce9a83" />
-  <text x="1170" y="654" font-size="18" fill="#a5a6ae" text-anchor="end">
-    Updated 2026-11-27
-  </text>
+  <desc id="desc">Proportion of code bytes reported by GitHub across public non-fork repositories: C# 65.5%, JavaScript 13.0%, TypeScript 8.5%, Astro 5.8%, CSS 4.2%, Python 2.2%, HTML 0.7%</desc>
+  <style>text { font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+  <rect width="1200" height="674" fill="#090b0e"/>
+  <text x="30" y="47" font-size="27" fill="#e9e7e1" >Language mix</text>
+  <text x="30" y="83" font-size="21" fill="#a5a6ae" >Public, non-fork repositories / code bytes</text>
+  <rect x="31" y="116" width="10" height="17" fill="#98b59f"/>
+  <text x="54" y="133" font-size="26" fill="#e9e7e1" >C#</text>
+  <text x="1169" y="133" font-size="26" fill="#98b59f" text-anchor="end">65.5%</text>
+  <rect x="31" y="151" width="1138" height="10" rx="2" fill="#22272f"/>
+  <rect x="31" y="151" width="745.205" height="10" rx="2" fill="#98b59f"/>
+  <rect x="31" y="188" width="10" height="17" fill="#d5c287"/>
+  <text x="54" y="205" font-size="26" fill="#e9e7e1" >JavaScript</text>
+  <text x="1169" y="205" font-size="26" fill="#d5c287" text-anchor="end">13.0%</text>
+  <rect x="31" y="223" width="1138" height="10" rx="2" fill="#22272f"/>
+  <rect x="31" y="223" width="147.938" height="10" rx="2" fill="#d5c287"/>
+  <rect x="31" y="260" width="10" height="17" fill="#8aa9c5"/>
+  <text x="54" y="277" font-size="26" fill="#e9e7e1" >TypeScript</text>
+  <text x="1169" y="277" font-size="26" fill="#8aa9c5" text-anchor="end">8.5%</text>
+  <rect x="31" y="295" width="1138" height="10" rx="2" fill="#22272f"/>
+  <rect x="31" y="295" width="96.540" height="10" rx="2" fill="#8aa9c5"/>
+  <rect x="31" y="332" width="10" height="17" fill="#b4a0d4"/>
+  <text x="54" y="349" font-size="26" fill="#e9e7e1" >Astro</text>
+  <text x="1169" y="349" font-size="26" fill="#b4a0d4" text-anchor="end">5.8%</text>
+  <rect x="31" y="367" width="1138" height="10" rx="2" fill="#22272f"/>
+  <rect x="31" y="367" width="66.490" height="10" rx="2" fill="#b4a0d4"/>
+  <rect x="31" y="404" width="10" height="17" fill="#91a9cf"/>
+  <text x="54" y="421" font-size="26" fill="#e9e7e1" >CSS</text>
+  <text x="1169" y="421" font-size="26" fill="#91a9cf" text-anchor="end">4.2%</text>
+  <rect x="31" y="439" width="1138" height="10" rx="2" fill="#22272f"/>
+  <rect x="31" y="439" width="48.168" height="10" rx="2" fill="#91a9cf"/>
+  <rect x="31" y="476" width="10" height="17" fill="#b3a180"/>
+  <text x="54" y="493" font-size="26" fill="#e9e7e1" >Python</text>
+  <text x="1169" y="493" font-size="26" fill="#b3a180" text-anchor="end">2.2%</text>
+  <rect x="31" y="511" width="1138" height="10" rx="2" fill="#22272f"/>
+  <rect x="31" y="511" width="25.554" height="10" rx="2" fill="#b3a180"/>
+  <rect x="31" y="548" width="10" height="17" fill="#ce9a83"/>
+  <text x="54" y="565" font-size="26" fill="#e9e7e1" >HTML</text>
+  <text x="1169" y="565" font-size="26" fill="#ce9a83" text-anchor="end">0.7%</text>
+  <rect x="31" y="583" width="1138" height="10" rx="2" fill="#22272f"/>
+  <rect x="31" y="583" width="8.105" height="10" rx="2" fill="#ce9a83"/>
+  <text x="1170" y="654" font-size="18" fill="#a5a6ae" text-anchor="end">Updated 2026-11-27</text>
 </svg>

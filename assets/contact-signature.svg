@@ -1,0 +1,35 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="130"
+  height="44"
+  viewBox="0 0 130 44"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">Dominican Republic</title>
+  <desc id="desc">Dominican Republic / UTC−04</desc>
+
+  <style>
+    text {
+      font-family:
+        ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <rect x="15" y="5" width="112" height="34" rx="4" fill="#0f1217" />
+  <path d="M8 10V34" stroke="#34373e" />
+  <text x="23" y="20" font-size="12" fill="#ece8df">DR / UTC−04</text>
+  <path
+    d="M23 30h16l4-3 4 6 6-10 5 9 4-2h56"
+    fill="none"
+    stroke="#98b59f"
+    stroke-width="1"
+  />
+  <circle cx="118" cy="30" r="1.5" fill="#98b59f" />
+</svg>

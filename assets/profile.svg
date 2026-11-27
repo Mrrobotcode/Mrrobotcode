@@ -211,7 +211,7 @@
   <circle cx="44" cy="25" r="5" fill="#c5ae75" />
   <circle cx="65" cy="25" r="5" fill="#98b59f" />
   <text x="92" y="33" font-size="17" fill="#a5a6ae">
-    jose@mrrobotcode: ~/identity
+    @mrrobotcode
   </text>
   <g fill="#ece8df" transform="translate(32 115) scale(0.026135 -0.025760)">
     <path

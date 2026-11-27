@@ -1,6 +1,7 @@
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from html.parser import HTMLParser
+from math import cos, pi, sin
 import json
 import os
 from pathlib import Path
@@ -145,43 +146,93 @@ def percentage(fraction):
     return "<0.1%" if 0 < fraction < 0.001 else f"{fraction * 100:.1f}%"
 
 
+def radar_plot(rows, width, mobile):
+    cx, cy = (300, 310) if mobile else (600, 365)
+    radius = 126 if mobile else 185
+    angles = [2 * pi * index / len(rows) - pi / 2 for index in range(len(rows))]
+
+    def point(angle, fraction):
+        return cx + radius * fraction * cos(angle), cy + radius * fraction * sin(angle)
+
+    def points(coordinates):
+        return " ".join(f"{x:.2f},{y:.2f}" for x, y in coordinates)
+
+    body = []
+    for scale in (0.25, 0.5, 0.75, 1.0):
+        ring = points(point(angle, scale) for angle in angles)
+        if len(rows) >= 3:
+            body.append(f'<polygon points="{ring}" fill="none" stroke="#34303e"/>')
+        else:
+            body.append(
+                f'<circle cx="{cx}" cy="{cy}" r="{radius * scale}" fill="none" stroke="#34303e"/>'
+            )
+    for angle in angles:
+        x, y = point(angle, 1)
+        body.append(f'<path d="M{cx} {cy}L{x:.2f} {y:.2f}" stroke="#34303e"/>')
+
+    samples = [point(angle, value) for angle, (_, value) in zip(angles, rows)]
+    if len(samples) >= 3:
+        body.append(
+            f'<polygon points="{points(samples)}" fill="#9f77d8" fill-opacity=".26" '
+            'stroke="#bf9aef" stroke-width="2.4" stroke-linejoin="round"/>'
+        )
+    for (x, y), (name, value) in zip(samples, rows):
+        if len(samples) < 3:
+            body.append(
+                f'<path d="M{cx} {cy}L{x:.2f} {y:.2f}" stroke="#bf9aef" stroke-width="2"/>'
+            )
+        body.append(
+            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="4.5" fill="#d8b8fc">'
+            f"<title>{escape(name)}: {escape(percentage(value))}</title></circle>"
+        )
+    for angle, (name, value) in zip(angles, rows):
+        x, y = point(angle, 1.19)
+        anchor = "middle"
+        available = width - 64
+        if cos(angle) > 0.25:
+            anchor = "start"
+            available = width - x - 18
+        elif cos(angle) < -0.25:
+            anchor = "end"
+            available = x - 18
+        name_size = min(24 if mobile else 25, int(available / max(1, len(name) * 0.61)))
+        body.append(text(name, round(x), round(y - 3), name_size, text_anchor=anchor))
+        body.append(
+            text(
+                percentage(value),
+                round(x),
+                round(y + 24),
+                23,
+                "#d8b8fc",
+                text_anchor=anchor,
+            )
+        )
+    return "\n  ".join(body)
+
+
 def render_languages(data, mobile=False):
     rows = language_rows(data)
-    width, pitch = (600, 88) if mobile else (1200, 72)
-    height = 170 + max(1, len(rows)) * pitch
-    palette = {
-        "C#": "#98b59f",
-        "JavaScript": "#d5c287",
-        "TypeScript": "#8aa9c5",
-        "CSS": "#91a9cf",
-        "HTML": "#ce9a83",
-        "TSQL": "#cf9198",
-        "SQL": "#cf9198",
-        "Python": "#b3a180",
-    }
+    width = 600 if mobile else 1200
+    height = (530 if mobile else 650) if rows else 235
     body = text("Language mix", 30, 47, 27)
     body += text(
         "Public, non-fork repositories / code bytes",
         30,
         83,
-        19 if mobile else 21,
+        20 if mobile else 21,
         "#a5a6ae",
     )
-    for index, (name, fraction) in enumerate(rows):
-        y = 133 + index * pitch
-        color = palette.get(name, "#b4a0d4")
-        body += f'<rect x="31" y="{y-17}" width="10" height="17" fill="{color}"/>'
-        body += text(name, 54, y, 26)
-        body += text(percentage(fraction), width - 31, y, 26, color, text_anchor="end")
-        body += f'<rect x="31" y="{y+18}" width="{width-62}" height="10" rx="2" fill="#22272f"/>'
-        body += f'<rect x="31" y="{y+18}" width="{(width-62)*fraction:.3f}" height="10" rx="2" fill="{color}"/>'
-    if not rows:
-        body += text("No public language data yet.", 30, 147, 24, "#a5a6ae")
+    if rows:
+        body += f'<path d="M30 104H{width - 30}" stroke="#34373e"/>'
+        body += radar_plot(rows, width, mobile)
+        body += text("Radius: 0–100%", 30, height - 24, 18, "#a5a6ae")
+    else:
+        body += text("No public language data yet.", 30, 148, 24, "#a5a6ae")
     if data.get("updated"):
         body += text(
             "Updated " + data["updated"],
             width - 30,
-            height - 20,
+            height - 24,
             18,
             "#a5a6ae",
             text_anchor="end",
@@ -193,8 +244,8 @@ def render_languages(data, mobile=False):
     body = body.replace("><", ">\n  <")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">Public code / language mix</title>
-  <desc id="desc">Proportion of code bytes reported by GitHub across public non-fork repositories: {escape(summary)}</desc>
-  <style>text {{ font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; }} @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}</style>
+  <desc id="desc">Radar chart of code bytes reported by GitHub across public non-fork repositories: {escape(summary)}</desc>
+  <style>text {{ font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; }}</style>
   <rect width="{width}" height="{height}" fill="#090b0e"/>
   {body}
 </svg>
@@ -287,8 +338,13 @@ def update_language_alt(markdown, data):
     )
     if len(list(pattern.finditer(markdown))) != 1:
         raise ValueError("Expected one language distribution image.")
-    summary = "Public non-fork code by GitHub-reported bytes: " + ", ".join(
+    shares = ", ".join(
         name + " " + percentage(value) for name, value in language_rows(data)
+    )
+    summary = (
+        "Public non-fork code by GitHub-reported bytes: " + shares
+        if shares
+        else "No public language data yet."
     )
     return pattern.sub(
         lambda match: match[1] + escape(summary, quote=True) + match[2], markdown

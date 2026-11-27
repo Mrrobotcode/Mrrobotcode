@@ -1,13 +1,13 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="96"
-  height="96"
-  viewBox="0 0 96 96"
+  width="44"
+  height="44"
+  viewBox="0 0 44 44"
   role="img"
   aria-labelledby="title desc"
 >
-  <title id="title">Email José Mercedes</title>
-  <desc id="desc">Write to jenuelmercedes27@gmail.com</desc>
+  <title id="title">Email</title>
+  <desc id="desc">Email</desc>
 
   <style>
     text {
@@ -21,31 +21,30 @@
       }
     }
   </style>
-  <rect width="96" height="96" fill="#090b0e" />
+
   <rect
-    x="1"
-    y="1"
-    width="94"
-    height="94"
-    rx="9"
-    fill="none"
-    stroke="#34373e"
+    x="5"
+    y="5"
+    width="34"
+    height="34"
+    rx="4"
+    fill="#0f1217"
+    stroke="#393d45"
   />
-  <rect
-    x="18"
-    y="29"
-    width="60"
-    height="40"
-    rx="3"
+  <svg
+    x="13"
+    y="13"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    color="#ece8df"
     fill="none"
-    stroke="#ece8df"
-    stroke-width="3.5"
-  />
-  <path
-    d="m20 32 28 21 28-21"
-    fill="none"
-    stroke="#ece8df"
-    stroke-width="3.5"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
     stroke-linejoin="round"
-  />
+  >
+    <rect x="3" y="5.5" width="18" height="13" rx="2" />
+    <path d="m4.5 7.5 7.5 6 7.5-6" />
+  </svg>
 </svg>

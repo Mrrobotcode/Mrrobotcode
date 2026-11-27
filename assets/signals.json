@@ -2,7 +2,7 @@
   "repos": 8,
   "stars": 6,
   "followers": 20,
-  "updated": "2026-11-26",
+  "updated": "2026-11-27",
   "days": [
     {
       "date": "2025-11-23",
@@ -1854,5 +1854,14 @@
       "level": 0,
       "count": 0
     }
-  ]
+  ],
+  "languages": {
+    "C#": 374230,
+    "JavaScript": 74292,
+    "TypeScript": 48481,
+    "Astro": 33390,
+    "CSS": 24189,
+    "Python": 12833,
+    "HTML": 4070
+  }
 }

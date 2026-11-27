@@ -27,7 +27,7 @@
     }
   </style>
   <rect width="600" height="1160" fill="#090b0e" />
-  <text x="30" y="36" font-size="27" fill="#ef4358">backend:</text>
+  <text x="30" y="36" font-size="25" fill="#ef4358">backend:</text>
   <path d="M30 52H570" stroke="#34373e" />
   <svg x="116" y="78" width="53" height="53" viewBox="0 0 24 24" fill="#92b58c">
     <path
@@ -79,7 +79,7 @@
   <text x="412" y="281" font-size="22" fill="#ece8df" text-anchor="middle">
     Express
   </text>
-  <text x="30" y="326" font-size="27" fill="#ef4358">data / runtime:</text>
+  <text x="30" y="326" font-size="25" fill="#ef4358">data / runtime:</text>
   <path d="M30 342H570" stroke="#34373e" />
   <svg x="50" y="368" width="53" height="53" viewBox="0 0 24 24" fill="#cf9198">
     <path
@@ -195,7 +195,7 @@
   <text x="496" y="571" font-size="22" fill="#ece8df" text-anchor="middle">
     Apache
   </text>
-  <text x="30" y="616" font-size="27" fill="#ef4358">interface:</text>
+  <text x="30" y="616" font-size="25" fill="#ef4358">interface:</text>
   <path d="M30 632H570" stroke="#34373e" />
   <svg x="50" y="658" width="53" height="53" viewBox="0 0 24 24" fill="#d5c287">
     <path
@@ -295,7 +295,7 @@
   <text x="356" y="861" font-size="22" fill="#ece8df" text-anchor="middle">
     Astro
   </text>
-  <text x="30" y="906" font-size="27" fill="#ef4358">tools / web:</text>
+  <text x="30" y="906" font-size="25" fill="#ef4358">tools / web:</text>
   <path d="M30 922H570" stroke="#34373e" />
   <svg x="50" y="948" width="53" height="53" viewBox="0 0 24 24" fill="#d29a8c">
     <path

@@ -1,13 +1,13 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
   width="600"
-  height="112"
-  viewBox="0 0 600 112"
+  height="70"
+  viewBox="0 0 600 70"
   role="img"
   aria-labelledby="title desc"
 >
-  <title id="title">End of file</title>
-  <desc id="desc">Stay curious. Keep building.</desc>
+  <title id="title">End of line</title>
+  <desc id="desc">End of line.</desc>
 
   <style>
     text {
@@ -21,10 +21,7 @@
       }
     }
   </style>
-  <rect width="600" height="112" fill="#090b0e" />
+  <rect width="600" height="70" fill="#090b0e" />
   <path d="M0 1H600" stroke="#34373e" />
-  <text x="20" y="43" font-size="25" fill="#ef4358">[ end of file ]</text>
-  <text x="20" y="87" font-size="23" fill="#a5a6ae">
-    stay curious. keep building.
-  </text>
+  <text x="20" y="43" font-size="25" fill="#ef4358">[ end of line ]</text>
 </svg>

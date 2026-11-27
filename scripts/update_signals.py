@@ -98,7 +98,26 @@ def collect():
         "followers": user["followers"],
         "updated": datetime.now(timezone(timedelta(hours=-4))).date().isoformat(),
         "days": parse_calendar(calendar),
+        "languages": collect_languages(repos),
     }
+
+
+def collect_languages(repos):
+    totals = {}
+    for repo in repos:
+        if repo.get("fork"):
+            continue
+        languages = get(
+            f'https://api.github.com/repos/{OWNER}/{repo["name"]}/languages'
+        )
+        if not isinstance(languages, dict) or any(
+            not isinstance(value, int) or value < 0 for value in languages.values()
+        ):
+            raise ValueError("GitHub returned incomplete language statistics.")
+        for language, amount in languages.items():
+            if amount:
+                totals[language] = totals.get(language, 0) + amount
+    return dict(sorted(totals.items(), key=lambda pair: (-pair[1], pair[0])))
 
 
 def text(value, x, y, size=24, fill="#e9e7e1", **attrs):
@@ -109,6 +128,79 @@ def text(value, x, y, size=24, fill="#e9e7e1", **attrs):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{escape(str(value))}</text>'
 
 
+def language_rows(data):
+    amounts = sorted(
+        data.get("languages", {}).items(), key=lambda pair: (-pair[1], pair[0])
+    )
+    total = sum(amount for _, amount in amounts)
+    if not total:
+        return []
+    rows = amounts[:7]
+    if len(amounts) > 7:
+        rows.append(("Other", sum(amount for _, amount in amounts[7:])))
+    return [(name, amount / total) for name, amount in rows]
+
+
+def percentage(fraction):
+    return "<0.1%" if 0 < fraction < 0.001 else f"{fraction * 100:.1f}%"
+
+
+def render_languages(data, mobile=False):
+    rows = language_rows(data)
+    width, pitch = (600, 88) if mobile else (1200, 72)
+    height = 170 + max(1, len(rows)) * pitch
+    palette = {
+        "C#": "#98b59f",
+        "JavaScript": "#d5c287",
+        "TypeScript": "#8aa9c5",
+        "CSS": "#91a9cf",
+        "HTML": "#ce9a83",
+        "TSQL": "#cf9198",
+        "SQL": "#cf9198",
+        "Python": "#b3a180",
+    }
+    body = text("Language mix", 30, 47, 27)
+    body += text(
+        "Public, non-fork repositories / code bytes",
+        30,
+        83,
+        19 if mobile else 21,
+        "#a5a6ae",
+    )
+    for index, (name, fraction) in enumerate(rows):
+        y = 133 + index * pitch
+        color = palette.get(name, "#b4a0d4")
+        body += f'<rect x="31" y="{y-17}" width="10" height="17" fill="{color}"/>'
+        body += text(name, 54, y, 26)
+        body += text(percentage(fraction), width - 31, y, 26, color, text_anchor="end")
+        body += f'<rect x="31" y="{y+18}" width="{width-62}" height="10" rx="2" fill="#22272f"/>'
+        body += f'<rect x="31" y="{y+18}" width="{(width-62)*fraction:.3f}" height="10" rx="2" fill="{color}"/>'
+    if not rows:
+        body += text("No public language data yet.", 30, 147, 24, "#a5a6ae")
+    if data.get("updated"):
+        body += text(
+            "Updated " + data["updated"],
+            width - 30,
+            height - 20,
+            18,
+            "#a5a6ae",
+            text_anchor="end",
+        )
+    summary = (
+        ", ".join(name + " " + percentage(value) for name, value in rows)
+        or "No public language data yet."
+    )
+    body = body.replace("><", ">\n  <")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
+  <title id="title">Public code / language mix</title>
+  <desc id="desc">Proportion of code bytes reported by GitHub across public non-fork repositories: {escape(summary)}</desc>
+  <style>text {{ font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; }} @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}</style>
+  <rect width="{width}" height="{height}" fill="#090b0e"/>
+  {body}
+</svg>
+"""
+
+
 def render(data, mobile=False):
     width, height = (600, 680) if mobile else (1200, 450)
     days = data["days"]
@@ -116,7 +208,7 @@ def render(data, mobile=False):
     first = date.fromisoformat(days[0]["date"])
     last = date.fromisoformat(days[-1]["date"])
     start = first - timedelta(days=(first.weekday() + 1) % 7)
-    body = text("GitHub / public signal", 30, 45, 27, "#ef4358")
+    body = text("GitHub / public signal", 30, 45, 25, "#ef4358")
     metrics = [
         ("Public repos", data["repos"]),
         ("Stars", data["stars"]),
@@ -188,6 +280,21 @@ def update_alt(markdown, data):
     )
 
 
+def update_language_alt(markdown, data):
+    pattern = re.compile(
+        r'(<img\b(?=[^>]*\bsrc="\./assets/languages\.svg")[^>]*\balt=")[^"]*(")',
+        re.DOTALL,
+    )
+    if len(list(pattern.finditer(markdown))) != 1:
+        raise ValueError("Expected one language distribution image.")
+    summary = "Public non-fork code by GitHub-reported bytes: " + ", ".join(
+        name + " " + percentage(value) for name, value in language_rows(data)
+    )
+    return pattern.sub(
+        lambda match: match[1] + escape(summary, quote=True) + match[2], markdown
+    )
+
+
 def main():
     data = collect()
     assets = ROOT / "assets"
@@ -196,9 +303,13 @@ def main():
         assets / "signals.svg": render(data),
         assets / "signals-mobile.svg": render(data, mobile=True),
         assets / "signals.json": json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        assets / "languages.svg": render_languages(data),
+        assets / "languages-mobile.svg": render_languages(data, mobile=True),
     }
     readme = ROOT / "README.md"
-    output[readme] = update_alt(readme.read_text(encoding="utf-8"), data)
+    output[readme] = update_language_alt(
+        update_alt(readme.read_text(encoding="utf-8"), data), data
+    )
     for path, content in output.items():
         path.with_name(path.name + ".tmp").write_text(content, encoding="utf-8")
     for path in output:

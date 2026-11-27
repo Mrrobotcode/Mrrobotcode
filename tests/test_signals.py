@@ -12,6 +12,32 @@ spec.loader.exec_module(signals)
 
 
 class CalendarTests(unittest.TestCase):
+    def test_public_language_bytes_are_combined_without_forks(self):
+        repos = [
+            {"name": "one", "fork": False},
+            {"name": "copied", "fork": True},
+            {"name": "two", "fork": False},
+        ]
+        with patch.object(
+            signals,
+            "get",
+            side_effect=[{"C#": 100, "CSS": 30}, {"C#": 300, "TypeScript": 50}],
+        ) as request:
+            result = signals.collect_languages(repos)
+        self.assertEqual(result, {"C#": 400, "TypeScript": 50, "CSS": 30})
+        self.assertEqual(request.call_count, 2)
+
+    def test_language_percentages_are_derived_from_bytes(self):
+        svg = signals.render_languages({"languages": {"C#": 300, "TypeScript": 100}})
+        self.assertIn("75.0%", svg)
+        self.assertIn("25.0%", svg)
+        self.assertNotIn("Self-assessed", svg)
+
+    def test_empty_language_data_does_not_invent_percentages(self):
+        svg = signals.render_languages({"languages": {}})
+        self.assertIn("No public language data", svg)
+        self.assertNotIn("100.0%", svg)
+
     def test_github_api_uses_the_workflow_token(self):
         with patch.dict(
             "os.environ", {"GH_TOKEN": "unit-test-value"}, clear=True
@@ -61,11 +87,13 @@ class CalendarTests(unittest.TestCase):
             "followers": 20,
             "updated": "2026-11-26",
             "days": [{"date": "2026-11-26", "count": 2, "level": 1}],
+            "languages": {"C#": 300, "TypeScript": 100},
         }
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "README.md").write_text(
-                '<img src="./assets/signals.svg" alt="Stats">', encoding="utf-8"
+                '<img src="./assets/signals.svg" alt="Stats"><img src="./assets/languages.svg" alt="Languages">',
+                encoding="utf-8",
             )
             with patch.object(signals, "ROOT", root), patch.object(
                 signals, "collect", return_value=data
@@ -75,6 +103,8 @@ class CalendarTests(unittest.TestCase):
                 "2 contributions", (root / "README.md").read_text(encoding="utf-8")
             )
             self.assertTrue((root / "assets/signals.svg").is_file())
+            self.assertTrue((root / "assets/languages.svg").is_file())
+            self.assertIn("75.0%", (root / "README.md").read_text(encoding="utf-8"))
             self.assertFalse((root / "README.en.md").exists())
 
     def test_dates_and_tooltips_are_matched_independently_of_dom_order(self):

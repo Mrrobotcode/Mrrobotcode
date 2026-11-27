@@ -25,7 +25,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/languages-mobile.svg">
-  <img src="./assets/languages.svg" width="1200" alt="Public non-fork code by GitHub-reported bytes: C# 65.5%, JavaScript 13.0%, TypeScript 8.5%, Astro 5.8%, CSS 4.2%, Python 2.2%, HTML 0.7%">
+  <img src="./assets/languages.svg" width="1200" alt="Public non-fork code by GitHub-reported bytes: C# 64.6%, JavaScript 12.8%, TypeScript 8.4%, Astro 5.8%, CSS 4.2%, Python 3.5%, HTML 0.7%">
 </picture>
 
 ### <samp>/user/field-notes</samp>
@@ -40,7 +40,7 @@
 <a href="https://github.com/Mrrobotcode?tab=overview">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/signals-mobile.svg">
-    <img src="./assets/signals.svg" width="1200" alt="8 public repositories, 6 stars, 20 followers. 89 contributions from 2025-11-23 to 2026-11-27. Updated 2026-11-27, UTC-04.">
+    <img src="./assets/signals.svg" width="1200" alt="8 public repositories, 6 stars, 20 followers. 90 contributions from 2025-11-23 to 2026-11-27. Updated 2026-11-27, UTC-04.">
   </picture>
 </a>
 

@@ -46,7 +46,7 @@ Una aplicación web para eliminar el fondo de imágenes con la API de remove.bg.
 <a href="https://github.com/Mrrobotcode?tab=overview">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/signals-mobile.svg">
-    <img src="./assets/signals.svg" width="1200" alt="8 repositorios públicos, 6 estrellas, 20 seguidores. 84 contribuciones entre 2025-11-23 y 2026-11-27. Actualizado 2026-11-26, UTC-04.">
+    <img src="./assets/signals.svg" width="1200" alt="8 repositorios públicos, 6 estrellas, 20 seguidores. 85 contribuciones entre 2025-11-23 y 2026-11-27. Actualizado 2026-11-26, UTC-04.">
   </picture>
 </a>
 

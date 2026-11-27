@@ -1,19 +1,69 @@
-<div align="center" width="50">
-  <img align='center' src='https://user-images.githubusercontent.com/5713670/87202985-820dcb80-c2b6-11ea-9f56-7ec461c497c3.gif' width='200'>
-</div>
+<a href="https://mrrobotcode.dev">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg">
+    <img src="./assets/hero.svg" width="1200" alt="MRROBOTCODE — José Mercedes, desarrollador backend. Cabecera inspirada en Evangelion y Serial Experiments Lain.">
+  </picture>
+</a>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Courier+New&pause=1000&color=00FF00&width=545&lines=Hi%2C+I'm+Jose%2C+I'm+a+Software+Enginner+Student;From+Dominican+Republic;And+I+came+to+improve+the+world+through+code.)](https://git.io/typing-svg)
+<p align="center">
+  <samp><strong>ES</strong> / <a href="./README.en.md">EN</a> &nbsp;·&nbsp; <a href="https://mrrobotcode.dev">web</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/mrrobotcode/">linkedin</a> &nbsp;·&nbsp; <a href="mailto:jenuelmercedes27@gmail.com">email</a></samp>
+</p>
 
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![SQL](https://img.shields.io/badge/SQL-%230066CC.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![.Net](https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Socket.io](https://img.shields.io/badge/Socket.io-black?style=for-the-badge&logo=socket.io&badgeColor=010101) ![MicrosoftSQLServer](https://img.shields.io/badge/Microsoft%20SQL%20Server-CC2927?style=for-the-badge&logo=microsoft%20sql%20server&logoColor=white) ![Microsoft Access](https://img.shields.io/badge/Microsoft_Access-A4373A?style=for-the-badge&logo=microsoft-access&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-%230066CC.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![PhpMyAdmin](https://img.shields.io/badge/phpmyadmin-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![Hostinger](https://img.shields.io/badge/hostinger-%23673DE6.svg?style=for-the-badge&logo=hostinger&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7)
+## <samp>~/identity</samp>
 
-<img alt="Night Coding" src="https://raw.githubusercontent.com/AVS1508/AVS1508/master/assets/Night-Coding.gif" align="right"/>
+Soy **José Mercedes**, también conocido como **Mrrobotcode**. Desarrollo desde **República Dominicana**, con foco en backend, C#/.NET, Node.js y SQL.
 
-![TopLangs](https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=Mrrobotcode&layout=compact&theme=dark&token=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)
-  
-![Stats](https://github-readme-stats-sigma-five.vercel.app/api?username=Mrrobotcode&include_all_commits=true&count_private=true&show_icons=true&theme=dark)
+Me gusta entender qué ocurre detrás de una interfaz: cómo se organiza la lógica, cómo viajan los datos y cómo encajan las piezas. Comparto lo que construyo y sigo aprendiendo con cada proyecto.
 
-<img align="center" src="https://raw.githubusercontent.com/Elanza-48/Elanza-48/main/resources/img/github-contribution-grid-snake.svg"/>
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/profile-mobile.svg">
+  <img src="./assets/profile.svg" width="1200" alt="profile.yml: José Mercedes, alias Mrrobotcode. Backend developer en República Dominicana. C#, .NET, Node.js y SQL. mrrobotcode.dev.">
+</picture>
 
-![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=Mrrobotcode&theme=github-dark)
+## <samp>~/stack</samp>
 
-[![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jose-mercedes-57b263329/)
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
+  <img src="./assets/stack.svg" width="1200" alt="Backend: C#, .NET, Node.js y Express. Datos y entorno: PostgreSQL, MySQL, Supabase y Docker. Interfaces: JavaScript, TypeScript, Tailwind CSS y Astro. Herramientas y web: Git, Figma, Netlify, HTML y CSS.">
+</picture>
+
+## <samp>~/work</samp>
+
+**[mrrobotcode.dev](https://mrrobotcode.dev)**\
+Mi portafolio: proyectos, experiencia y certificaciones; dos idiomas, dos temas e interacciones 3D.\
+<samp>Astro · TypeScript · Tailwind CSS · Three.js · GSAP</samp> — [código](https://github.com/Mrrobotcode/Mrrobotcode-Portfolio)
+
+**[Sistema de gestión en C#](https://github.com/Mrrobotcode/Pruebas-Tecnicas-Desarrollo-en-Capas-Report-Viewer/tree/main/SistemaEmpresa)**\
+Usuarios, productos, ventas y reportes. Presentación, negocio, datos y entidades en capas separadas.\
+<samp>C# · .NET Framework · Windows Forms · SQL Server</samp>
+
+**[Remove Background](https://removebg-mrrobotcode.netlify.app/)**\
+Una aplicación web para eliminar el fondo de imágenes con la API de remove.bg.\
+<samp>JavaScript · HTML · CSS · Netlify Functions</samp> — [código](https://github.com/Mrrobotcode/Remove-Backgroung-App)
+
+## <samp>~/activity</samp>
+
+<a href="https://github.com/Mrrobotcode?tab=overview">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/signals-mobile.svg">
+    <img src="./assets/signals.svg" width="1200" alt="8 repositorios públicos, 6 estrellas, 20 seguidores. 84 contribuciones entre 2025-11-23 y 2026-11-27. Actualizado 2026-11-26, UTC-04.">
+  </picture>
+</a>
+
+<sub>Datos del perfil público y la API de GitHub. Actualización diaria. [Ver los datos](./assets/signals.json).</sub>
+
+## <samp>~/connect</samp>
+
+¿Hablamos de código, una idea o un proyecto?
+
+**[jenuelmercedes27@gmail.com](mailto:jenuelmercedes27@gmail.com)**\
+[Portafolio](https://mrrobotcode.dev) · [LinkedIn](https://www.linkedin.com/in/mrrobotcode/)
+
+<br>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/footer-mobile.svg">
+  <img src="./assets/footer.svg" width="1200" alt="End of file. Stay curious. Keep building.">
+</picture>
+
+<sub>Inspiración visual: Evangelion · Serial Experiments Lain. Composición inspirada en [macu-dev](https://github.com/macu-dev) y [midnightshady](https://github.com/midnightshady).</sub>

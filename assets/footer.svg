@@ -1,0 +1,29 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1200"
+  height="70"
+  viewBox="0 0 1200 70"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">End of file</title>
+  <desc id="desc">Stay curious. Keep building.</desc>
+  <style>
+    text {
+      font-family:
+        ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion {
+        animation: none !important;
+      }
+    }
+  </style>
+  <rect width="1200" height="70" fill="#090b0e" />
+  <path d="M0 1H1200" stroke="#34373e" />
+  <text x="20" y="45" font-size="21" fill="#ef4358">[ end of file ]</text>
+  <text x="1180" y="45" font-size="21" fill="#a5a6ae" text-anchor="end">
+    stay curious. keep building.
+  </text>
+</svg>

@@ -50,8 +50,6 @@ Una aplicación web para eliminar el fondo de imágenes con la API de remove.bg.
   </picture>
 </a>
 
-<sub>Datos del perfil público y la API de GitHub. Actualización diaria. [Ver los datos](./assets/signals.json).</sub>
-
 ## <samp>~/connect</samp>
 
 ¿Hablamos de código, una idea o un proyecto?
@@ -65,5 +63,3 @@ Una aplicación web para eliminar el fondo de imágenes con la API de remove.bg.
   <source media="(max-width: 600px)" srcset="./assets/footer-mobile.svg">
   <img src="./assets/footer.svg" width="1200" alt="End of file. Stay curious. Keep building.">
 </picture>
-
-<sub>Inspiración visual: Evangelion · Serial Experiments Lain. Composición inspirada en [macu-dev](https://github.com/macu-dev) y [midnightshady](https://github.com/midnightshady).</sub>

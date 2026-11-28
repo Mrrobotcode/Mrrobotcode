@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="530" viewBox="0 0 600 530" role="img" aria-labelledby="title desc">
   <title id="title">Public code / language mix</title>
-  <desc id="desc">Radar chart of code bytes reported by GitHub across public non-fork repositories: C# 64.6%, JavaScript 12.8%, TypeScript 8.4%, Astro 5.8%, CSS 4.2%, Python 3.5%, HTML 0.7%</desc>
+  <desc id="desc">Radar chart of code bytes reported by GitHub across public non-fork repositories: C# 64.5%, JavaScript 12.8%, TypeScript 8.4%, Astro 5.8%, CSS 4.2%, Python 3.8%, HTML 0.7%</desc>
   <style>text { font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; }</style>
   <rect width="600" height="530" fill="#090b0e"/>
   <text x="30" y="47" font-size="27" fill="#e9e7e1" >Language mix</text>
@@ -17,30 +17,30 @@
   <path d="M300 310L245.33 423.52" stroke="#34303e"/>
   <path d="M300 310L177.16 338.04" stroke="#34303e"/>
   <path d="M300 310L201.49 231.44" stroke="#34303e"/>
-  <polygon points="300.00,228.55 312.64,299.92 310.29,312.35 303.15,316.55 297.72,314.74 295.70,310.98 299.31,309.45" fill="#9f77d8" fill-opacity=".26" stroke="#bf9aef" stroke-width="2.4" stroke-linejoin="round"/>
-  <circle cx="300.00" cy="228.55" r="4.5" fill="#d8b8fc">
-  <title>C#: 64.6%</title>
+  <polygon points="300.00,228.78 312.61,299.95 310.26,312.34 303.14,316.53 297.72,314.73 295.36,311.06 299.31,309.45" fill="#9f77d8" fill-opacity=".26" stroke="#bf9aef" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="300.00" cy="228.78" r="4.5" fill="#d8b8fc">
+  <title>C#: 64.5%</title>
   </circle>
-  <circle cx="312.64" cy="299.92" r="4.5" fill="#d8b8fc">
+  <circle cx="312.61" cy="299.95" r="4.5" fill="#d8b8fc">
   <title>JavaScript: 12.8%</title>
   </circle>
-  <circle cx="310.29" cy="312.35" r="4.5" fill="#d8b8fc">
+  <circle cx="310.26" cy="312.34" r="4.5" fill="#d8b8fc">
   <title>TypeScript: 8.4%</title>
   </circle>
-  <circle cx="303.15" cy="316.55" r="4.5" fill="#d8b8fc">
+  <circle cx="303.14" cy="316.53" r="4.5" fill="#d8b8fc">
   <title>Astro: 5.8%</title>
   </circle>
-  <circle cx="297.72" cy="314.74" r="4.5" fill="#d8b8fc">
+  <circle cx="297.72" cy="314.73" r="4.5" fill="#d8b8fc">
   <title>CSS: 4.2%</title>
   </circle>
-  <circle cx="295.70" cy="310.98" r="4.5" fill="#d8b8fc">
-  <title>Python: 3.5%</title>
+  <circle cx="295.36" cy="311.06" r="4.5" fill="#d8b8fc">
+  <title>Python: 3.8%</title>
   </circle>
   <circle cx="299.31" cy="309.45" r="4.5" fill="#d8b8fc">
   <title>HTML: 0.7%</title>
   </circle>
   <text x="300" y="157" font-size="24" fill="#e9e7e1" text-anchor="middle">C#</text>
-  <text x="300" y="184" font-size="23" fill="#d8b8fc" text-anchor="middle">64.6%</text>
+  <text x="300" y="184" font-size="23" fill="#d8b8fc" text-anchor="middle">64.5%</text>
   <text x="417" y="214" font-size="24" fill="#e9e7e1" text-anchor="start">JavaScript</text>
   <text x="417" y="241" font-size="23" fill="#d8b8fc" text-anchor="start">12.8%</text>
   <text x="446" y="340" font-size="22" fill="#e9e7e1" text-anchor="start">TypeScript</text>
@@ -50,7 +50,7 @@
   <text x="235" y="442" font-size="24" fill="#e9e7e1" text-anchor="end">CSS</text>
   <text x="235" y="469" font-size="23" fill="#d8b8fc" text-anchor="end">4.2%</text>
   <text x="154" y="340" font-size="24" fill="#e9e7e1" text-anchor="end">Python</text>
-  <text x="154" y="367" font-size="23" fill="#d8b8fc" text-anchor="end">3.5%</text>
+  <text x="154" y="367" font-size="23" fill="#d8b8fc" text-anchor="end">3.8%</text>
   <text x="183" y="214" font-size="24" fill="#e9e7e1" text-anchor="end">HTML</text>
   <text x="183" y="241" font-size="23" fill="#d8b8fc" text-anchor="end">0.7%</text>
   <text x="30" y="506" font-size="18" fill="#a5a6ae" >Radius: 0–100%</text>

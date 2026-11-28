@@ -2,7 +2,7 @@
   "repos": 8,
   "stars": 6,
   "followers": 20,
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "days": [
     {
       "date": "2025-11-23",
@@ -1866,7 +1866,7 @@
     "TypeScript": 48481,
     "Astro": 33390,
     "CSS": 24189,
-    "Python": 21918,
+    "Python": 20284,
     "HTML": 4070
   }
 }
